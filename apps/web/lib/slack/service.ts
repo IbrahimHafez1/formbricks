@@ -7,6 +7,8 @@ import { deleteIntegration, getIntegrationByType } from "../integration/service"
 import { truncateText } from "../utils/strings";
 import { SlackApiError } from "./errors";
 
+const SLACK_FETCH_TIMEOUT_MS = 10_000;
+
 /** A Slack Web API answer's JSON body; a request or answer that never got that far is a `SlackApiError`. */
 const readSlackResponse = async (request: Promise<Response>): Promise<Record<string, unknown>> => {
   let response: Response;
@@ -46,6 +48,7 @@ export const fetchChannels = async (slackIntegration: TIntegration): Promise<TIn
           Authorization: `Bearer ${slackIntegration.config.key.access_token}`,
           "Content-Type": "application/x-www-form-urlencoded",
         },
+        signal: AbortSignal.timeout(SLACK_FETCH_TIMEOUT_MS),
       })
     )) as {
       ok?: boolean;
@@ -144,6 +147,7 @@ export const writeDataToSlack = async (
         channel: channelId,
         blocks: blockResponse,
       }),
+      signal: AbortSignal.timeout(SLACK_FETCH_TIMEOUT_MS),
     });
 
     if (!response.ok) {

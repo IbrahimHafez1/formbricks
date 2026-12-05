@@ -4,6 +4,8 @@ import { TUserEmail, ZUserEmail } from "@formbricks/types/user";
 import { BREVO_API_KEY, BREVO_LIST_ID } from "@/lib/constants";
 import { validateInputs } from "@/lib/utils/validate";
 
+const BREVO_FETCH_TIMEOUT_MS = 10_000;
+
 type BrevoCreateContact = {
   email?: string;
   ext_id?: string;
@@ -52,6 +54,7 @@ export const createBrevoCustomer = async ({ id, email }: { id: string; email: TU
         "api-key": BREVO_API_KEY,
       },
       body: JSON.stringify(requestBody),
+      signal: AbortSignal.timeout(BREVO_FETCH_TIMEOUT_MS),
     });
 
     if (res.status !== 201) {
@@ -85,6 +88,7 @@ export const updateBrevoCustomer = async ({ id, email }: { id: string; email: TU
         "api-key": BREVO_API_KEY,
       },
       body: JSON.stringify(requestBody),
+      signal: AbortSignal.timeout(BREVO_FETCH_TIMEOUT_MS),
     });
 
     if (res.status !== 204) {
@@ -110,6 +114,7 @@ export const deleteBrevoCustomerByEmail = async ({ email }: { email: TUserEmail 
         Accept: "application/json",
         "api-key": BREVO_API_KEY,
       },
+      signal: AbortSignal.timeout(BREVO_FETCH_TIMEOUT_MS),
     });
 
     if (res.status !== 204) {

@@ -3,6 +3,8 @@ import { ENCRYPTION_KEY } from "@/lib/constants";
 import { symmetricDecrypt } from "@/lib/crypto";
 import { getIntegrationByType } from "../integration/service";
 
+const NOTION_FETCH_TIMEOUT_MS = 10_000;
+
 const fetchPages = async (config: TIntegrationNotionConfig) => {
   const res = await fetch("https://api.notion.com/v1/search", {
     headers: getHeaders(config),
@@ -14,6 +16,7 @@ const fetchPages = async (config: TIntegrationNotionConfig) => {
         property: "object",
       },
     }),
+    signal: AbortSignal.timeout(NOTION_FETCH_TIMEOUT_MS),
   });
   return (await res.json()).results;
 };
@@ -41,6 +44,7 @@ export const writeData = async (
       },
       properties: properties,
     }),
+    signal: AbortSignal.timeout(NOTION_FETCH_TIMEOUT_MS),
   });
 };
 

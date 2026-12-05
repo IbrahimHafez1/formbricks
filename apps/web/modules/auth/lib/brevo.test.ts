@@ -120,6 +120,7 @@ describe("updateBrevoCustomer", () => {
         body: JSON.stringify({
           attributes: { EMAIL: "test@example.com" },
         }),
+        signal: expect.any(AbortSignal),
       })
     );
     expect(validateInputs).toHaveBeenCalled();
@@ -181,6 +182,7 @@ describe("deleteBrevoCustomerByEmail", () => {
           Accept: "application/json",
           "api-key": "mock_api_key",
         },
+        signal: expect.any(AbortSignal),
       })
     );
   });

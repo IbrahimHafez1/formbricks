@@ -274,6 +274,7 @@ const microsoftGraphUserInfo = async (tokens: {
     const response = await fetch(MICROSOFT_GRAPH_USERINFO_URL, {
       method: "GET",
       headers: { Authorization: `Bearer ${tokens.accessToken}` },
+      signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) return null;
     const profile = (await response.json()) as GenericOAuthUserInfo;
